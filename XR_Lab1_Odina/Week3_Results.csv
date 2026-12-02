@@ -1,0 +1,8 @@
+Participant,Task,Condition_or_Object,Comfort_1to5,Guess_m,Actual_m,AbsError_m,Note
+P1,Vection,Slow (Speed=0),,,,,
+P1,Vection,Medium (Speed=1),,,,,
+P1,Vection,Fast (Speed=2),,,,,
+P1,Vection,Fast_Vignette (optional),,,,,
+P1,Distance,Ref_Cube1m,,,2,,
+P1,Distance,Ref_Human1_7m,,,5,,
+P1,Distance,Ref_Sphere30cm,,,10,,

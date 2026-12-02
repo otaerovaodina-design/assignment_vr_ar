@@ -1,0 +1,51 @@
+# Unity generated
+XR_Lab1_Odina/[Ll]ibrary/
+XR_Lab1_Odina/[Tt]emp/
+XR_Lab1_Odina/[Oo]bj/
+XR_Lab1_Odina/[Bb]uild/
+XR_Lab1_Odina/[Bb]uilds/
+XR_Lab1_Odina/[Ll]ogs/
+XR_Lab1_Odina/[Uu]ser[Ss]ettings/
+XR_Lab1_Odina/[Mm]emoryCaptures/
+XR_Lab1_Odina/[Rr]ecordings/
+XR_Lab1_Odina/Assets/Plugins/Editor/JetBrains*
+XR_Lab1_Odina/.utmp/
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.DS_Store
+Thumbs.db
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-buildid.txt
+sysinfo.txt
+
+# Meta XR / OVR local
+XR_Lab1_Odina/Assets/Oculus/OculusProjectConfig.asset.bak
+
+# Meta XR DevAgent writes this PC's local IP + an editor access token into this asset every time the
+# Editor loads (Meta Core SDK 209, DevAgent/Settings.cs). Machine-specific secret -> never commit.
+# Meta recreates it automatically; builds are scrubbed by Assets/Editor/XRLabTools/StripDevAgentFromBuilds.cs
+XR_Lab1_Odina/Assets/Resources/DevAgentSettings.asset
+XR_Lab1_Odina/Assets/Resources/DevAgentSettings.asset.meta
