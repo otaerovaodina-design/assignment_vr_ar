@@ -27,14 +27,43 @@ Unity-проект лежит в [`XR_Lab1_Odina/`](XR_Lab1_Odina), ответы
 * CSV-шаблоны для данных лежат в корне Unity-проекта, как требуют листы: `Week3_Results.csv`, `Week5_Results.csv`,
   `Week6_Results.csv`, `Week12_SUS_Scoring.csv`.
 
-## Как открыть
+## Как открыть на Windows (или любом другом компьютере)
 
-1. Unity Hub → **Add project from disk** → папка `XR_Lab1_Odina`.
-   * Версия **Unity 6000.6.6f1** (подойдёт и другая 6.x ≥ 6000.0.66f2).
-   * Нужен модуль **Android Build Support** (OpenJDK, SDK & NDK).
-2. Первое открытие идёт долго: Unity скачивает пакеты, в том числе Meta XR SDK 209 из реестра `npm.developer.oculus.com`,
-   и строит папку `Library/`.
-3. Меню **XR Lab Tools**:
+1. **Unity Hub → Installs → Install Editor → Unity 6000.6.6f1.** Нужна именно эта версия (или более новая 6000.6.x).
+   * На старых версиях, например 6000.0.x, проект **не откроется**: пакеты URP 17.6, XRI и Meta SDK 209 требуют 6000.6.
+   * Если версии нет в списке, её можно взять в архиве на https://unity.com/releases/editor/archive.
+2. При установке отметьте модули **Android Build Support** → **OpenJDK** и **Android SDK & NDK Tools**.
+   Сборка под Windows (Mono) в Windows-версии Unity уже есть.
+3. Скачайте проект одним из способов:
+   * `git clone https://github.com/otaerovaodina-design/assignment_vr_ar.git C:\XR\assignment_vr_ar`
+     (лучше короткий путь вроде `C:\XR\`: у Windows есть ограничение на длину пути);
+   * или на GitHub: **Code → Download ZIP**, затем распаковать.
+4. **Unity Hub → Add → Add project from disk** → папка `XR_Lab1_Odina`. Нужен интернет.
+   * Первое открытие займёт 5–15 минут: Unity скачает пакеты, в том числе Meta XR SDK из `npm.developer.oculus.com`, и соберёт `Library/`.
+   * При первом открытии проект **сам переключится на Android** (Meta Quest).
+   * Если Unity предложит *Safe Mode*, значит пакеты не скачались. Проверьте интернет и откройте проект заново.
+5. Проверка: **XR Lab Tools → Play-Mode Smoke Test**, отчёт в `Logs/XRLab_PlayModeSmoke.txt`.
+   На Windows ошибок «DllNotFoundException» быть не должно. Если шлем не подключён, допустима ошибка запуска OpenXR («нет runtime»).
+
+### Шлем на Windows
+
+* **Самый быстрый способ — Quest Link.**
+  1. Установите приложение **Meta Horizon Link** и подключите шлем кабелем или через Air Link.
+  2. В приложении: *Settings → General → OpenXR Runtime* → сделайте Meta Horizon Link активным.
+  3. Нажмите **Play** в Unity: сцена запустится сразу в шлеме, без сборки.
+  4. Так работают и passthrough (неделя 10), и комната MRUK.
+* **Сборка на шлем:** **File → Build Profiles → Android** → **Build and Run**.
+  * При запуске открывается первая отмеченная сцена в списке. Оставьте галочку только у нужной.
+* **Без шлема:**
+  * в XRI-сценах работает XR Interaction Simulator;
+  * в сценах с Meta Camera Rig — ПКМ + мышь, WASD;
+  * на Windows в редакторе грузится и тестовая комната MRUK (недели 7 и 10).
+* **Неделя 11:**
+  1. Соберите **XR Lab Tools → Build Week 11 Desktop (Windows)** → `Builds/Week11_Windows/Lab11.exe`.
+  2. Запустите его дважды.
+  3. На запрос брандмауэра Windows ответьте «Разрешить».
+
+### Меню XR Lab Tools
    * **1. Configure Project** — повторно настраивает OpenXR (Standalone + Android), фичи Meta, слои и Meta Project Setup (Fix All / Apply All).
    * **2. Build All Lab Scenes** — заново генерирует все сцены из кода. Существующие сцены будут перезаписаны!
    * **Build Week 11 Desktop (Windows / Linux)** — десктоп-сборка для теста с двумя окнами.
